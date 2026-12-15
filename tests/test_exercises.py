@@ -1,0 +1,37 @@
+import jax.numpy as jnp
+import pytest
+
+from exercises.ex01_basics import sample_two_normals, update_index
+from exercises.ex02_transforms import batched_dot, polynomial_grad, relu
+from exercises.ex03_linear_reg import fit_line
+
+
+def test_ex01_immutability_and_prng():
+    orig = jnp.array([1.0, 2.0, 3.0])
+    updated = update_index(orig, 1, 99.0)
+    assert float(orig[1]) == 2.0
+    assert float(updated[1]) == 99.0
+
+    a, b = sample_two_normals(seed=42, shape=(4,))
+    assert a.shape == (4,) and b.shape == (4,)
+    assert not jnp.allclose(a, b)
+
+
+def test_ex02_transforms():
+    out = relu(jnp.array([-2.0, 0.0, 3.5]))
+    assert jnp.allclose(out, jnp.array([0.0, 0.0, 3.5]))
+
+    # f'(x) = 6x + 2 -> at x = 4.0, f'(4) = 26.0
+    assert polynomial_grad(4.0) == pytest.approx(26.0, abs=1e-5)
+
+    a = jnp.array([[1.0, 2.0], [3.0, 4.0]])
+    b = jnp.array([[10.0, 20.0], [30.0, 40.0]])
+    assert jnp.allclose(batched_dot(a, b), jnp.array([50.0, 250.0]))
+
+
+def test_ex03_linear_regression():
+    x = jnp.linspace(-2.0, 2.0, 50)
+    y = 3.5 * x - 1.2
+    w, b = fit_line(x, y, lr=0.1, steps=300)
+    assert w == pytest.approx(3.5, abs=1e-2)
+    assert b == pytest.approx(-1.2, abs=1e-2)
