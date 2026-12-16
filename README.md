@@ -1,6 +1,6 @@
 # jax-practice
 
-Hands-on exercises, tutorials and unit tests for practicing core **JAX** concepts. For the ML framework JAX.
+Hands-on exercises, tutorials and unit tests for practicing core **JAX** concepts, for the ML framework JAX.
 
 ## Exercises
 
