@@ -35,3 +35,38 @@ def test_ex03_linear_regression():
     w, b = fit_line(x, y, lr=0.1, steps=300)
     assert w == pytest.approx(3.5, abs=1e-2)
     assert b == pytest.approx(-1.2, abs=1e-2)
+
+
+def test_ex04_pytrees():
+    from exercises.ex04_pytrees import count_params, l2_norm, sgd_step
+
+    params = {"w": jnp.array([3.0, 4.0]), "b": jnp.array([0.0])}
+    grads = {"w": jnp.array([1.0, 2.0]), "b": jnp.array([0.5])}
+
+    assert count_params(params) == 3
+    assert l2_norm(params) == pytest.approx(5.0, abs=1e-5)
+
+    updated = sgd_step(params, grads, lr=0.1)
+    assert jnp.allclose(updated["w"], jnp.array([2.9, 3.8]))
+    assert jnp.allclose(updated["b"], jnp.array([-0.05]))
+
+
+def test_ex05_control_flow():
+    from exercises.ex05_control_flow import cumulative_sum, safe_reciprocal
+
+    assert float(safe_reciprocal(jnp.array(0.0))) == 0.0
+    assert float(safe_reciprocal(jnp.array(4.0))) == pytest.approx(0.25, abs=1e-5)
+
+    out = cumulative_sum(jnp.array([1.0, 2.0, 3.0, 4.0]))
+    assert jnp.allclose(out, jnp.array([1.0, 3.0, 6.0, 10.0]))
+
+
+def test_ex06_mlp_xor():
+    from exercises.ex06_mlp_xor import forward, train_xor
+
+    params, losses = train_xor(steps=1000, lr=0.2, seed=0)
+    assert float(losses[-1]) < 0.05
+
+    xs = jnp.array([[0.0, 0.0], [0.0, 1.0], [1.0, 0.0], [1.0, 1.0]])
+    preds = (forward(params, xs) > 0.5).astype(jnp.int32).ravel()
+    assert jnp.array_equal(preds, jnp.array([0, 1, 1, 0]))

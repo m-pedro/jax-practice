@@ -1,15 +1,18 @@
 # jax-practice
 
-Hands-on exercises, tutorials and unit tests for practicing core **JAX** concepts, for the ML framework JAX.
+Hands-on exercises, short tutorials, and unit tests for practicing core **JAX** concepts.
 
-Code: https://github.com/jax-ml/jax
-Documentation: https://docs.jax.dev/en/latest/
+- **Code:** https://github.com/jax-ml/jax
+- **Documentation:** https://docs.jax.dev/en/latest/
 
-## Exercises
+## Exercises & Tutorials
 
 1. **`ex01_basics.py`**: Immutable array updates (`.at[].set`) and explicit PRNG key splitting (`jax.random.split`).
 2. **`ex02_transforms.py`**: Core function transformations (`jax.jit`, `jax.grad`, `jax.vmap`).
 3. **`ex03_linear_reg.py`**: End-to-end linear regression with `jax.value_and_grad` and `jax.tree.map`.
+4. **`ex04_pytrees.py`** ([Tutorial](tutorials/04_pytrees.md)): Working with nested parameter structures (`jax.tree.leaves`, `jax.tree.map`).
+5. **`ex05_control_flow.py`** ([Tutorial](tutorials/05_control_flow.md)): Branching and loops under `jit` (`jax.lax.cond`, `jax.lax.scan`).
+6. **`ex06_mlp_xor.py`** ([Tutorial](tutorials/06_mlp_xor.md)): 2-layer MLP trained on XOR using pure JAX pytrees and `lax.scan`.
 
 ## Setup & Tests
 
