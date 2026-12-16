@@ -1,7 +1,9 @@
 # jax-practice
 
 Hands-on exercises, tutorials and unit tests for practicing core **JAX** concepts, for the ML framework JAX.
+
 Code: https://github.com/jax-ml/jax
+Documentation: https://docs.jax.dev/en/latest/
 
 ## Exercises
 
