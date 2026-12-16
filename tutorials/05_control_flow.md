@@ -3,7 +3,7 @@
 When `@jax.jit` traces a function, it replaces concrete numbers with abstract **Tracers** (shape + dtype only). Because of this:
 
 1. A Python `if x == 0:` raises a `TracerBoolConversionError`—the tracer has no concrete value at compile time.
-2. A Python `for` loop with 1,000 iterations gets **unrolled** into 1,000 separate ops in the XLA graph, making compilation slow.
+2. A Python `for` loop with 1,000 iterations gets unrolled into 1,000 separate ops in the XLA graph, making compilation slow.
 
 ## The JAX Solution: `jax.lax`
 
