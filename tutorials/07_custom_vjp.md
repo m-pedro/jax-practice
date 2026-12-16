@@ -6,7 +6,7 @@ Sometimes automatic differentiation isn't enough—an operation might be non-dif
 
 `jax.lax.stop_gradient(y)` acts as the identity function in the forward pass, but zeroes out gradients in the backward pass.
 
-You can use it to build a **Straight-Through Estimator (STE)**—a function that outputs a discrete value in the forward pass while passing gradients straight through as if it were the identity:
+You can use it to build a Straight-Through Estimator (STE)—a function that outputs a discrete value in the forward pass while passing gradients straight through as if it were the identity:
 
 ```python
 hard = jnp.where(x >= 0.0, 1.0, -1.0)
