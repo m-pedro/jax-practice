@@ -70,3 +70,23 @@ def test_ex06_mlp_xor():
     xs = jnp.array([[0.0, 0.0], [0.0, 1.0], [1.0, 0.0], [1.0, 1.0]])
     preds = (forward(params, xs) > 0.5).astype(jnp.int32).ravel()
     assert jnp.array_equal(preds, jnp.array([0, 1, 1, 0]))
+
+
+def test_ex08_sharding():
+    import jax
+    from exercises.ex08_sharding import make_data_mesh, shard_batch, sharded_matmul
+
+    assert jax.device_count() == 4
+    mesh = make_data_mesh()
+
+    x = jnp.arange(32, dtype=jnp.float32).reshape(8, 4)
+    w = jnp.ones((4, 2), dtype=jnp.float32)
+
+    sharded_x = shard_batch(x, mesh)
+    assert len(sharded_x.addressable_shards) == 4
+    assert all(shard.data.shape == (2, 4) for shard in sharded_x.addressable_shards)
+
+    out = sharded_matmul(x, w, mesh)
+    assert out.shape == (8, 2)
+    assert len(out.addressable_shards) == 4
+    assert jnp.allclose(out, x @ w)
