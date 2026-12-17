@@ -1,6 +1,6 @@
 # jax-practice
 
-Hands-on exercises, short tutorials, and unit tests for practicing core **JAX** concepts.
+Hands-on exercises, short tutorials, and unit tests for practicing core **JAX** concepts. JAX is a machine learning framework.
 
 - **JAX Code:** https://github.com/jax-ml/jax
 - **Documentation:** https://docs.jax.dev/en/latest/
